@@ -5,29 +5,26 @@
 // Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
 
 generator client {
-  provider = "prisma-client-js"  
+  provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "mongodb"
+  provider = "sqlite"
   url      = env("DATABASE_URL")
 }
 
-model Student {
-  id        String   @id @default(auto()) @map("_id") @db.ObjectId
-  name      String
-  matricula String
-  grado     String
-  cursos    String[]
-
-  @@map("students")
+model Category {
+  id    Int    @id @default(autoincrement())
+  name  String @unique
+  books Book[]
 }
 
-model Course {
-  id          String @id @map("_id")
-  name        String
-  description String
-  credits     Int
-
-  @@map("courses")
+model Book {
+  id         Int       @id @default(autoincrement())
+  title      String
+  author     String
+  isbn       String
+  categoryId Int?
+  category   Category? @relation(fields: [categoryId], references: [id])
+  createdAt  DateTime  @default(now())
 }
